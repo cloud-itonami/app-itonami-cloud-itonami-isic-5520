@@ -8,26 +8,38 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace coordinateSupplyRestock {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,38 +53,32 @@ export namespace coordinateSupplyRestock {
       nullable: false;
       type: 'string';
     };
-    isFulfilled: {
-      displayName: 'IsFulfilled';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    orderId: {
-      displayName: 'OrderId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    orderTimestamp: {
-      displayName: 'OrderTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    quantityReceived: {
-      displayName: 'QuantityReceived';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    quantityRequested: {
-      displayName: 'QuantityRequested';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
-    supplyCategory: {
-      displayName: 'SupplyCategory';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace coordinateSupplyRestock {
   };
 
   /**
-   * Submit a supply restock order proposal for campground consumables.
+   * Record a verified crosswalk edge from ISIC-5520.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFulfilled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly orderId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly orderTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly quantityReceived?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly quantityRequested: ActionParam.PrimitiveType<'integer'>;
-
-    readonly supplyCategory: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace coordinateSupplyRestock {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit a supply restock order proposal for campground consumables.
+     * Record a verified crosswalk edge from ISIC-5520.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: coordinateSupplyRestock.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<coordinateSupplyRestock.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Submit a supply restock order proposal for campground consumables.
+ * Record a verified crosswalk edge from ISIC-5520.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isFulfilled]
- * @param {ActionParam.PrimitiveType<"string">} orderId
- * @param {ActionParam.PrimitiveType<"timestamp">} [orderTimestamp]
- * @param {ActionParam.PrimitiveType<"integer">} [quantityReceived]
- * @param {ActionParam.PrimitiveType<"integer">} quantityRequested
- * @param {ActionParam.PrimitiveType<"string">} supplyCategory
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface coordinateSupplyRestock extends ActionDefinition<coordinateSupplyRestock.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'coordinateSupplyRestock';
-    description: 'Submit a supply restock order proposal for campground consumables.';
-    displayName: 'Coordinate Supply Restock';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-5520.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      SupplyRestockOrder: {
+      Isic5520CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: coordinateSupplyRestock.ParamsDefinition;
-    rid: 'ri.action.coordinate-supply-restock';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'coordinate-supply-restock';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: coordinateSupplyRestock.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'coordinateSupplyRestock';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'coordinate-supply-restock';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const coordinateSupplyRestock: coordinateSupplyRestock = {
-  apiName: 'coordinateSupplyRestock',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'coordinate-supply-restock',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

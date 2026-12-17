@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-5520" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-552-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.campgroundoperationsisic5520" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic5520" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic5520" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Campground & RV Park Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for camping grounds, recreational vehicle parks, and trailer parks (ISIC Rev.4 5520) with proposal-driven oversight, site management, and guest safety coordination." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/campground-operations-isic-5520-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-5520 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-5520: cloud-itonami-isic-5520" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic5520ToRepositoryAnchor",
+    "fromObject": "Isic5520SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic5520ToCanonicalParent",
+    "fromObject": "Isic5520SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-5520-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "SiteOccupancyRecord": "entityId",
-  "FacilityMaintenanceSchedule": "entityId",
-  "SupplyRestockOrder": "entityId",
-  "GuestSafetyConcern": "entityId",
-  "GovernorDecision": "entityId",
-  "RolloutPhase": "entityId"
+  "Isic5520SchemeEntry": "schemeEntryId",
+  "Isic5520ConceptNode": "conceptNodeId",
+  "Isic5520CrosswalkEdge": "crosswalkEdgeId",
+  "Isic5520Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-site-occupancy-record": {
-    "objectType": "SiteOccupancyRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic5520SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-facility-maintenance": {
-    "objectType": "FacilityMaintenanceSchedule",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic5520ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "coordinate-supply-restock": {
-    "objectType": "SupplyRestockOrder",
-    "primaryKey": "entityId"
-  },
-  "flag-guest-safety-concern": {
-    "objectType": "GuestSafetyConcern",
-    "primaryKey": "entityId"
-  },
-  "record-governor-decision": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "entityId"
-  },
-  "activate-rollout-phase": {
-    "objectType": "RolloutPhase",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic5520CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
