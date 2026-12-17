@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logSiteOccupancyRecord {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checkInTimestamp: {
-      displayName: 'CheckInTimestamp';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    checkOutTimestamp: {
-      displayName: 'CheckOutTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,12 +47,6 @@ export namespace logSiteOccupancyRecord {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,28 +59,34 @@ export namespace logSiteOccupancyRecord {
       nullable: false;
       type: 'string';
     };
-    guestPartyId: {
-      displayName: 'GuestPartyId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    isVerified: {
-      displayName: 'IsVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    occupancyStatus: {
-      displayName: 'OccupancyStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    siteId: {
-      displayName: 'SiteId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +104,34 @@ export namespace logSiteOccupancyRecord {
   };
 
   /**
-   * Create a new site occupancy record for a guest party at a specific site. Only permitted during Phase 1 and above.
+   * Deterministically register a ISIC-5520 concept node from the official codebook.
    */
   export interface Params {
-    readonly checkInTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly checkOutTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly guestPartyId: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly occupancyStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly siteId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace logSiteOccupancyRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new site occupancy record for a guest party at a specific site. Only permitted during Phase 1 and above.
+     * Deterministically register a ISIC-5520 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logSiteOccupancyRecord.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logSiteOccupancyRecord.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Create a new site occupancy record for a guest party at a specific site. Only permitted during Phase 1 and above.
+ * Deterministically register a ISIC-5520 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} checkInTimestamp
- * @param {ActionParam.PrimitiveType<"timestamp">} [checkOutTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} guestPartyId
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} [occupancyStatus]
- * @param {ActionParam.PrimitiveType<"string">} siteId
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logSiteOccupancyRecord extends ActionDefinition<logSiteOccupancyRecord.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logSiteOccupancyRecord';
-    description: 'Create a new site occupancy record for a guest party at a specific site. Only permitted during Phase 1 and above.';
-    displayName: 'Log Site Occupancy Record';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-5520 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      SiteOccupancyRecord: {
+      Isic5520ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: logSiteOccupancyRecord.ParamsDefinition;
-    rid: 'ri.action.log-site-occupancy-record';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-site-occupancy-record';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: logSiteOccupancyRecord.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'logSiteOccupancyRecord';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'log-site-occupancy-record';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logSiteOccupancyRecord: logSiteOccupancyRecord = {
-  apiName: 'logSiteOccupancyRecord',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'log-site-occupancy-record',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

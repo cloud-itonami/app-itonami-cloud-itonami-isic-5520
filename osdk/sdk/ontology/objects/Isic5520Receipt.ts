@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RolloutPhase } from './RolloutPhase.js';
+import type { Isic5520SchemeEntry } from './Isic5520SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FacilityMaintenanceSchedule {
+export namespace Isic5520Receipt {
   export type PropertyKeys =
-    | 'completedDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'facilityId'
     | 'governanceStatus'
-    | 'isRecurring'
-    | 'maintenanceType'
-    | 'priorityLevel'
-    | 'scheduledDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly maintenanceSchedules: RolloutPhase.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5520SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,21 +58,9 @@ export namespace FacilityMaintenanceSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FacilityId'
-     */
-    readonly facilityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +70,39 @@ export namespace FacilityMaintenanceSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsRecurring'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRecurring: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaintenanceType'
+     *   display name: 'ReceiptId'
      */
-    readonly maintenanceType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PriorityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly priorityLevel: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'RootCid'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace FacilityMaintenanceSchedule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FacilityMaintenanceSchedule, FacilityMaintenanceSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5520Receipt, Isic5520Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FacilityMaintenanceSchedule.Props = keyof FacilityMaintenanceSchedule.Props,
-  > = $Osdk.Instance<FacilityMaintenanceSchedule, OPTIONS, K>;
+    K extends keyof Isic5520Receipt.Props = keyof Isic5520Receipt.Props,
+  > = $Osdk.Instance<Isic5520Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FacilityMaintenanceSchedule.Props = keyof FacilityMaintenanceSchedule.Props,
+    K extends keyof Isic5520Receipt.Props = keyof Isic5520Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FacilityMaintenanceSchedule extends $ObjectTypeDefinition {
+export interface Isic5520Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FacilityMaintenanceSchedule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5520Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FacilityMaintenanceSchedule.ObjectSet;
-    props: FacilityMaintenanceSchedule.Props;
-    linksType: FacilityMaintenanceSchedule.Links;
-    strictProps: FacilityMaintenanceSchedule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FacilityMaintenanceSchedule';
-    description: 'A scheduled maintenance task for campground facilities such as restrooms, power hookups, or playground equipment.';
-    displayName: 'Facility Maintenance Schedule';
+    objectSet: Isic5520Receipt.ObjectSet;
+    props: Isic5520Receipt.Props;
+    linksType: Isic5520Receipt.Links;
+    strictProps: Isic5520Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic5520Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-5520.';
+    displayName: 'ISIC-5520 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface FacilityMaintenanceSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      maintenanceSchedules: $ObjectMetadata.Link<RolloutPhase, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic5520SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedDate'
+       *   display name: 'CanonicalTargetId'
        */
-      completedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,21 +193,9 @@ export interface FacilityMaintenanceSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FacilityId'
-       */
-      facilityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +205,39 @@ export interface FacilityMaintenanceSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRecurring'
+       *   display name: 'OntologyVerificationState'
        */
-      isRecurring: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaintenanceType'
+       *   display name: 'ReceiptId'
        */
-      maintenanceType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PriorityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'RootCid'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface FacilityMaintenanceSchedule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FacilityMaintenanceSchedule';
+    rid: 'ri.Isic5520Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FacilityMaintenanceSchedule = {
+export const Isic5520Receipt = {
   type: 'object',
-  apiName: 'FacilityMaintenanceSchedule',
+  apiName: 'Isic5520Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FacilityMaintenanceSchedule',
+    rid: 'ri.Isic5520Receipt',
   },
-} satisfies FacilityMaintenanceSchedule & { internalDoNotUseMetadata: { rid: string } } as FacilityMaintenanceSchedule;
+} satisfies Isic5520Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic5520Receipt;
